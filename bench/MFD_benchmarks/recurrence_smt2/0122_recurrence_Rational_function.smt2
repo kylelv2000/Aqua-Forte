@@ -1,0 +1,7 @@
+(set-logic UFNIRA)
+(declare-fun f (Int) Real)
+(declare-fun g (Int) Real)
+(assert (forall ((n Int)) (=> (>= n 0) (= (f (+ n 1)) (/ (* (g n) (f n)) (+ (g n) 1))))))
+(assert (= (f 0) 1.0))
+(assert (forall ((n Int)) (=> (>= n 0) (> (g n) 0))))
+(check-sat)

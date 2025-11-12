@@ -1,0 +1,8 @@
+(declare-fun f (Int) Int)
+(declare-fun g (Int) Int)
+(assert (forall ((x Int)) (= (g x) (+ (f x) (g (- x 1))))))
+(assert (forall ((x Int)) (= (f x) (+ (* x x) (f (- x 1))))))
+(assert (= (g 0) 0.0))
+(assert (= (f 0) 0.0))
+(assert (exists ((x Int)) (not (= (g x) (+ (* x (+ x 1) (+ (* 2 x) 1)) (/ 6))))))
+(check-sat)

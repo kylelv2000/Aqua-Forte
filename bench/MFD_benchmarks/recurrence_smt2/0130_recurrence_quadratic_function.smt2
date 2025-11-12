@@ -1,0 +1,8 @@
+(set-logic UFNIRA)
+(declare-fun f (Real) Real)
+(assert (forall ((x Real)) (exists ((a Real) (b Real) (c Real)) (and (= (f x) (+ (* a x x) (* b x) c)) (not (= a 0.0))))))
+(declare-fun recurrence (Int) Real)
+(assert (= (recurrence 0) 1.0))
+(assert (forall ((n Int)) (=> (>= n 0) (= (recurrence (+ n 1)) (f (recurrence n))))))
+(assert (exists ((n Int)) (and (>= n 0) (= (recurrence n) 4.0))))
+(check-sat)

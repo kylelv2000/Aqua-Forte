@@ -1,0 +1,8 @@
+(set-logic UFNIRA)
+(declare-fun f (Real) Real)
+(declare-fun limit_point () Real)
+(declare-fun limit_value () Real)
+(assert (forall ((x Real)) (=> (and (> x limit_point) (< (- x limit_point) 0.1)) (> (f x) limit_value))))
+(assert (forall ((x Real)) (=> (and (< x limit_point) (< (- limit_point x) 0.1)) (< (f x) limit_value))))
+(assert (exists ((epsilon Real)) (and (> epsilon 0.0) (forall ((x Real)) (=> (and (not (= x limit_point)) (< (abs (- x limit_point)) epsilon)) (= (abs (- (f x) limit_value)) 0.0))))))
+(check-sat)

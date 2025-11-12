@@ -1,0 +1,5 @@
+(set-logic UFNIRA)
+(declare-fun f (Int) Int)
+(assert (forall ((x Int)) (or (and (<= x 0) (= (f x) (* 2 x))) (and (> x 0) (<= x 10) (= (f x) (- x 3))) (and (> x 10) (<= x 20) (= (f x) (+ x 5))) (and (> x 20) (= (f x) (/ x 2))))))
+(assert (= (f 15.0) 20.0))
+(check-sat)

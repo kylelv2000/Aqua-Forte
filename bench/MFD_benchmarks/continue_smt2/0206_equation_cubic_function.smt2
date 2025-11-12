@@ -1,0 +1,8 @@
+(set-logic UFNIRA)
+(declare-fun f (Real) Real)
+(declare-const x Real)
+(declare-const y Real)
+(assert (exists ((z Real)) (= (f z) (+ (* z z z) (* 2.0 z z) (* 3.0 z) 4.0))))
+(assert (= (f x) y))
+(check-sat)
+(exit)

@@ -1,0 +1,6 @@
+(set-logic UFNIRA)
+(declare-fun f (Real) Real)
+(assert (forall ((x Real)) (exists ((y Real)) (and (>= (f x) (* x x x)) (<= (f x) (+ (* x x x) 1.0))))))
+(assert (exists ((L Real)) (forall ((epsilon Real)) (exists ((delta Real)) (forall ((x Real)) (=> (and (> epsilon 0.0) (> delta 0.0) (< (abs (- x 1.0)) delta)) (< (abs (- (f x) L)) epsilon))))))))
+(check-sat)
+(exit)
